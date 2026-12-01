@@ -1,0 +1,126 @@
+# Automaattiset testit + raporttien arkistointi
+#
+# Milloin ajetaan:
+#   - jokaisessa pull requestissa main-haaraan (PR:ää ei kannata hyväksyä, jos testit ovat punaisella)
+#   - kun main-haaraan yhdistetään muutos
+#   - käsin: Actions → "Testit" → "Run workflow" (voit antaa ajolle kuvauksen)
+#
+# Raportit säilyvät kahdessa paikassa:
+#   1) Ajon artifaktina (Actions → ajo → Artifacts), 90 päivää
+#   2) Pysyvästi haarassa "test-raportit" kansiossa raportit/<aika>_ajo<n>/
+#      – main-haaraan ei kirjoiteta koskaan automaattisesti.
+name: Testit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      kuvaus:
+        description: "Ajon kuvaus raporttiin (valinnainen)"
+        required: false
+        default: "Käsin käynnistetty ajo"
+
+concurrency:
+  group: testit-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  testit:
+    name: Pytest + Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Asenna riippuvuudet
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Aja testit
+        env:
+          RAPORTTI_KANSIO: reports
+          AJON_KUVAUS: ${{ github.event.inputs.kuvaus || github.event.pull_request.title || github.event.head_commit.message }}
+        run: python -m pytest
+
+      - name: Kirjoita yhteenveto ajon sivulle
+        if: always()
+        run: cat reports/viimeisin/yhteenveto.md >> "$GITHUB_STEP_SUMMARY" || echo "Raporttia ei syntynyt." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tallenna raportti artifaktiksi
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testiraportti-ajo-${{ github.run_number }}
+          path: reports/
+          retention-days: 90
+          if-no-files-found: warn
+
+  arkistoi:
+    name: Arkistoi raportti (test-raportit-haara)
+    needs: testit
+    # Ajetaan myös, jos testit epäonnistuivat – epäonnistunutkin ajo pitää tallentaa.
+    # Ulkopuolisista (fork) PR:istä ei ole kirjoitusoikeutta, joten ne ohitetaan.
+    if: >-
+      always() && needs.testit.result != 'cancelled' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: raporttiarkisto
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Hae ajon raportti
+        uses: actions/download-artifact@v4
+        with:
+          name: testiraportti-ajo-${{ github.run_number }}
+          path: ${{ runner.temp }}/uusi
+
+      - name: Kopioi arkistoon ja päivitä hakemisto
+        env:
+          AJO: ${{ github.run_number }}
+          TAPAHTUMA: ${{ github.event_name }}
+          TULOS: ${{ needs.testit.result }}
+        run: |
+          set -euo pipefail
+          cp tyokalut/raporttihakemisto.py "$RUNNER_TEMP/raporttihakemisto.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin test-raportit >/dev/null; then
+            git fetch --depth=1 origin test-raportit
+            git checkout -B test-raportit origin/test-raportit
+          else
+            git checkout --orphan test-raportit
+            git rm -rfq .
+            git clean -fdxq
+          fi
+          lahde=$(find "$RUNNER_TEMP/uusi" -mindepth 1 -maxdepth 1 -type d ! -name viimeisin | head -n 1)
+          kohde="raportit/$(date -u +%Y-%m-%d_%H%M)_ajo${AJO}_${TAPAHTUMA}"
+          mkdir -p "$kohde"
+          cp -r "$lahde"/. "$kohde"/
+          python "$RUNNER_TEMP/raporttihakemisto.py" raportit > README.md
+          git add -A
+          git commit -q -m "Testiraportti ajo #${AJO} (${TAPAHTUMA}, ${TULOS})"
+          for i in 1 2 3; do
+            git push origin test-raportit && exit 0
+            git pull --rebase origin test-raportit
+          done
+          exit 1

@@ -1,0 +1,35 @@
+# Julkaisee app/-kansion GitHub Pagesiin demolinkiksi.
+# Käyttöönotto kerran: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Huom: GitHub Pages yksityisestä reposta vaatii maksullisen GitHub-tilin.
+# Ilmaiseksi: tee reposta julkinen tai julkaise app/-kansio esim. Cloudflare Pagesiin.
+name: Julkaisu (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/julkaisu.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  julkaise:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.julkaisu.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - id: julkaisu
+        uses: actions/deploy-pages@v4
