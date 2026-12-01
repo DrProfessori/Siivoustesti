@@ -1,0 +1,989 @@
+{
+  "yhteenveto": {
+    "aikaleima": "2026-12-01_153837",
+    "alkoi": "2026-12-01T15:38:37",
+    "kesto_s": 44.0,
+    "testeja": 97,
+    "lapi": 97,
+    "hylatty": 0,
+    "ohitettu": 0,
+    "python": "3.12.16",
+    "kayttojarjestelma": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "commit": "47eddda",
+    "haara": "main",
+    "ajo": "4",
+    "kuvaus": "Käsin käynnistetty ajo"
+  },
+  "testit": [
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[pomo-Sari Lindholm-Ty\\xf6njohtaja]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[pomo-Sari Lindholm-Ty\\xf6njohtaja]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.13,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[paallikko-Jari Koskinen-Vuorop\\xe4\\xe4llikk\\xf6]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[paallikko-Jari Koskinen-Vuorop\\xe4\\xe4llikk\\xf6]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.111,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[tyontekija-Aino Virtanen-Siivooja]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[tyontekija-Aino Virtanen-Siivooja]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.117,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[tyontekija2-Mikael Nieminen-Siivooja]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[tyontekija2-Mikael Nieminen-Siivooja]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.127,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[tyontekija3-Laura M\\xe4kinen-Siivooja]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[tyontekija3-Laura M\\xe4kinen-Siivooja]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.109,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[tyontekija4-Ville Heikkinen-Siivooja]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[tyontekija4-Ville Heikkinen-Siivooja]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.108,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_jokainen_demotunnus_kirjautuu[tyontekija5-Elina Korhonen-Siivooja]",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_jokainen_demotunnus_kirjautuu[tyontekija5-Elina Korhonen-Siivooja]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.102,
+      "kuvaus": "Jokainen demotunnus kirjautuu salasanalla 'testi' ja oikea nimi ja rooli näkyvät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_vaara_salasana_hylataan",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_vaara_salasana_hylataan",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.062,
+      "kuvaus": "Väärällä salasanalla ei pääse sisään ja käyttäjä saa selkeän virheilmoituksen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_tuntematon_tunnus_ja_tyhjat_kentat",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_tuntematon_tunnus_ja_tyhjat_kentat",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.113,
+      "kuvaus": "Tuntematon tunnus ja tyhjät kentät antavat virheen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_tunnus_ei_ole_kirjainkokoherkka_ja_aakkoset_kayvat",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_tunnus_ei_ole_kirjainkokoherkka_ja_aakkoset_kayvat",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.116,
+      "kuvaus": "'PÄÄLLIKKÖ' toimii samoin kuin 'paallikko' (ä/ö muunnetaan).",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_pikakirjautumisnapit_toimivat",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_pikakirjautumisnapit_toimivat",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.909,
+      "kuvaus": "Kirjautumissivun jokainen pikakirjautumisnappi kirjaa sisään oikeana henkilönä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_uloskirjautuminen",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_uloskirjautuminen",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.114,
+      "kuvaus": "Uloskirjautuminen palauttaa kirjautumissivulle eikä valikkoa enää näy.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_istunto_sailyy_sivun_paivityksessa",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_istunto_sailyy_sivun_paivityksessa",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.117,
+      "kuvaus": "Kirjautuminen säilyy, kun sivu ladataan uudelleen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_01_kirjautuminen.py::test_oikeustaulu_nakyy_kirjautumissivulla",
+      "tiedosto": "tests/test_01_kirjautuminen.py",
+      "nimi": "test_oikeustaulu_nakyy_kirjautumissivulla",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.035,
+      "kuvaus": "Arvioija näkee roolien oikeudet jo kirjautumissivulla.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_valikossa_vain_roolin_nakymat[pomo]",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_valikossa_vain_roolin_nakymat[pomo]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.08,
+      "kuvaus": "Valikossa näkyvät täsmälleen roolille kuuluvat näkymät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_valikossa_vain_roolin_nakymat[paallikko]",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_valikossa_vain_roolin_nakymat[paallikko]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.097,
+      "kuvaus": "Valikossa näkyvät täsmälleen roolille kuuluvat näkymät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_valikossa_vain_roolin_nakymat[tyontekija]",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_valikossa_vain_roolin_nakymat[tyontekija]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.083,
+      "kuvaus": "Valikossa näkyvät täsmälleen roolille kuuluvat näkymät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_jokaiseen_nakymaan_paasee_ja_takaisin[pomo]",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_jokaiseen_nakymaan_paasee_ja_takaisin[pomo]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.509,
+      "kuvaus": "Jokainen valikon linkki avaa oikean näkymän, ja selaimen Takaisin-nappi toimii.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_jokaiseen_nakymaan_paasee_ja_takaisin[paallikko]",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_jokaiseen_nakymaan_paasee_ja_takaisin[paallikko]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.448,
+      "kuvaus": "Jokainen valikon linkki avaa oikean näkymän, ja selaimen Takaisin-nappi toimii.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_jokaiseen_nakymaan_paasee_ja_takaisin[tyontekija]",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_jokaiseen_nakymaan_paasee_ja_takaisin[tyontekija]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.364,
+      "kuvaus": "Jokainen valikon linkki avaa oikean näkymän, ja selaimen Takaisin-nappi toimii.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_tyontekija_ei_paase_kielletyille_sivuille_osoitteella",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_tyontekija_ei_paase_kielletyille_sivuille_osoitteella",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.1,
+      "kuvaus": "Työntekijä ohjataan yleiskatsaukseen, jos hän kirjoittaa kielletyn sivun osoitteen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_tyontekijalla_ei_muokkausnappeja",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_tyontekijalla_ei_muokkausnappeja",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.337,
+      "kuvaus": "Työntekijä ei näe vuorojen tai tehtävien lisäys-, muokkaus- tai poistonappeja.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_tyontekija_voi_kuitata_vain_omia_tehtavia",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_tyontekija_voi_kuitata_vain_omia_tehtavia",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.223,
+      "kuvaus": "Kaikkien tehtävien listassa työntekijän kuittausnapit näkyvät vain omissa tehtävissä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_paallikko_suunnittelee_mutta_ei_hallitse_kayttajia",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_paallikko_suunnittelee_mutta_ei_hallitse_kayttajia",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.252,
+      "kuvaus": "Vuoropäällikkö voi lisätä vuoroja ja tehtäviä, mutta ei ratkaista vaihtopyyntöjä eikä hallita käyttäjiä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_oikeudet_tarkistetaan_myos_logiikassa",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_oikeudet_tarkistetaan_myos_logiikassa",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.076,
+      "kuvaus": "Vaikka nappi ohitettaisiin, varasto kieltää työntekijältä vuoron poiston ja käyttäjän luonnin.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_02_navigointi_ja_oikeudet.py::test_yleiskatsauksen_ruudut_vievat_nakymiin",
+      "tiedosto": "tests/test_02_navigointi_ja_oikeudet.py",
+      "nimi": "test_yleiskatsauksen_ruudut_vievat_nakymiin",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.233,
+      "kuvaus": "Yleiskatsauksen tilastoruutujen klikkaus vie oikeaan näkymään.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_tyontekija_nakee_oman_viikon_oletuksena",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_tyontekija_nakee_oman_viikon_oletuksena",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.122,
+      "kuvaus": "Työntekijälle aukeaa oma viikko: 7 päiväkorttia, vain omat vuorot ja niiden tehtävät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_tyontekija_voi_vaihtaa_kaikkien_vuoroihin",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_tyontekija_voi_vaihtaa_kaikkien_vuoroihin",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.202,
+      "kuvaus": "Työntekijä voi halutessaan katsoa kaikkien siivoojien vuorot ja palata omaan näkymään.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_viikon_selaus",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_viikon_selaus",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.268,
+      "kuvaus": "Edellinen, seuraava ja 'Tämä viikko' -napit vaihtavat näytettävän viikon.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_vuoron_avaus_nayttaa_tehtavat",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_vuoron_avaus_nayttaa_tehtavat",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.212,
+      "kuvaus": "Vuoron klikkaus avaa tiedot: kohde, osoite, alueet ja vuoroon kuuluvat tehtävät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_uuden_vuoron_lisays",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_uuden_vuoron_lisays",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.277,
+      "kuvaus": "Päällikkö lisää vuoron vapaalle päivälle ja se näkyy viikkotaulukossa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_paallekkainen_vuoro_estetaan",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_paallekkainen_vuoro_estetaan",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.225,
+      "kuvaus": "POIKKEUS: samalle henkilölle ei voi tallentaa päällekkäistä vuoroa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_loppuaika_ennen_alkua_ja_alueet_pakollisia",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_loppuaika_ennen_alkua_ja_alueet_pakollisia",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.39,
+      "kuvaus": "POIKKEUS: loppuaika ennen alkua ja puuttuvat alueet estävät tallennuksen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_varoitus_viikkotunneista_vaatii_vahvistuksen",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_varoitus_viikkotunneista_vaatii_vahvistuksen",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.25,
+      "kuvaus": "POIKKEUS: viikkotuntirajan ylitys näyttää varoituksen, ja tallennus vaatii 'Tallenna silti'.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_sairaalle_ei_voi_antaa_vuoroa",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_sairaalle_ei_voi_antaa_vuoroa",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.368,
+      "kuvaus": "POIKKEUS: sairauspoissaololla olevalle ei voi suunnitella vuoroa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_vuoron_muokkaus_siirtaa_tehtavat_uudelle_tekijalle",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_vuoron_muokkaus_siirtaa_tehtavat_uudelle_tekijalle",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.344,
+      "kuvaus": "Kun vuoron tekijä vaihdetaan, vuoron tehtävät siirtyvät uudelle tekijälle.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_vuoron_poisto_vahvistuksella",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_vuoron_poisto_vahvistuksella",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.33,
+      "kuvaus": "Vuoron poisto kysyy vahvistuksen; Peruuta ei poista, Poista poistaa vuoron ja sen tehtävät.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_03_tyovuorot.py::test_kattamaton_kayntipaiva_naytetaan_ja_voidaan_paikata",
+      "tiedosto": "tests/test_03_tyovuorot.py",
+      "nimi": "test_kattamaton_kayntipaiva_naytetaan_ja_voidaan_paikata",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.273,
+      "kuvaus": "Ensi viikon kattamaton käynti (Kide to) näkyy ja sen voi paikata yhdellä klikkauksella.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_tyontekijan_oletuksena_omat_tehtavat_viikolta",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_tyontekijan_oletuksena_omat_tehtavat_viikolta",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.167,
+      "kuvaus": "Työntekijälle näytetään oletuksena omat tämän viikon tehtävät, ja jokaisella on kohde ja alue.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_suodattimet",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_suodattimet",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.408,
+      "kuvaus": "Tila-, kohde- ja aikasuodattimet rajaavat listaa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_tehtavan_lisays_vuoroon_nakyy_tekijalle",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_tehtavan_lisays_vuoroon_nakyy_tekijalle",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.551,
+      "kuvaus": "Työnjohtaja lisää lisätehtävän Ainon vuoroon, ja Aino näkee sen omalla viikollaan.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_tehtavan_lisays_vaatii_otsikon",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_tehtavan_lisays_vaatii_otsikon",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.237,
+      "kuvaus": "POIKKEUS: tehtävää ei voi tallentaa ilman otsikkoa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_tehtavan_kuittaus_ja_palautus",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_tehtavan_kuittaus_ja_palautus",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.209,
+      "kuvaus": "Työntekijä kuittaa tehtävän tehdyksi ja voi palauttaa sen avoimeksi.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_kommentti_tallentuu_allekirjoituksella",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_kommentti_tallentuu_allekirjoituksella",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.263,
+      "kuvaus": "Kommentti näkyy tehtävän alla kirjoittajan nimellä, roolilla ja ajalla, ja säilyy päivityksessä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_tyhja_kommentti_ei_tallennu",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_tyhja_kommentti_ei_tallennu",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.184,
+      "kuvaus": "POIKKEUS: tyhjää kommenttia ei tallenneta.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_04_tehtavat.py::test_tehtavan_muokkaus_ja_poisto",
+      "tiedosto": "tests/test_04_tehtavat.py",
+      "nimi": "test_tehtavan_muokkaus_ja_poisto",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.299,
+      "kuvaus": "Työnjohto voi muokata tehtävän otsikkoa ja poistaa tehtävän vahvistuksen jälkeen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_sairauspoissaolo_koko_tyonkulku",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_sairauspoissaolo_koko_tyonkulku",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.75,
+      "kuvaus": "Aino ilmoittaa sairauden → vuorot vapautuvat → työnjohto valitsee sijaisen ja kuittaa → tehtävät siirtyvät sijaiselle.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_sairauspoissaolon_tarkistukset",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_sairauspoissaolon_tarkistukset",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.35,
+      "kuvaus": "POIKKEUS: loppu ennen alkua, liian vanha alku, yli 14 päivää ja päällekkäinen ilmoitus hylätään.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_vaihtopyynto_hyvaksytaan_ehdotetulle",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_vaihtopyynto_hyvaksytaan_ehdotetulle",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.915,
+      "kuvaus": "Aino pyytää vaihtoa ja ehdottaa Lauraa → työnjohtaja hyväksyy → vuoro siirtyy Lauralle ja Aino näkee päätöksen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_vaihtopyynnon_hylkays_vaatii_perustelun",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_vaihtopyynnon_hylkays_vaatii_perustelun",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.36,
+      "kuvaus": "POIKKEUS: hylkäys ilman perustelua estetään; perustelun kanssa pyyntö hylätään ja vuoro pysyy pyytäjällä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_hyvaksytty_vaihto_ilman_sijaista_jaa_avoimeksi",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_hyvaksytty_vaihto_ilman_sijaista_jaa_avoimeksi",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.256,
+      "kuvaus": "Jos sijaista ei valita, hyväksytty vuoro jää avoimeksi ja näkyy 'Ilman tekijää' -rivillä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_vaihtopyynnon_peruminen_ja_kaksoispyynto",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_vaihtopyynnon_peruminen_ja_kaksoispyynto",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.174,
+      "kuvaus": "Työntekijä voi perua odottavan pyynnön; samaan vuoroon ei voi tehdä kahta pyyntöä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_ei_voitu_tehda_ilmoitus_ja_siirto",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_ei_voitu_tehda_ilmoitus_ja_siirto",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.678,
+      "kuvaus": "Aino ilmoittaa, ettei tehtävää voitu tehdä → syy jää kommentiksi allekirjoituksella → päällikkö siirtää tehtävän huomiselle.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_esteen_kuittaus",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_esteen_kuittaus",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.19,
+      "kuvaus": "Työnjohto voi kuitata esteen ('ei tehdä'), jolloin se poistuu poikkeuslistalta.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_05_poikkeukset.py::test_siirto_menneisyyteen_estetaan",
+      "tiedosto": "tests/test_05_poikkeukset.py",
+      "nimi": "test_siirto_menneisyyteen_estetaan",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.08,
+      "kuvaus": "POIKKEUS: estettyä tehtävää ei voi siirtää menneelle päivälle.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_uusi_kayttaja_voi_kirjautua_ja_nakyy_vuorosuunnittelussa",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_uusi_kayttaja_voi_kirjautua_ja_nakyy_vuorosuunnittelussa",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.364,
+      "kuvaus": "Työnjohtaja luo siivoojan, joka näkyy viikkotaulussa ja pystyy kirjautumaan omalla salasanallaan.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_kayttajan_luonnin_tarkistukset",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_kayttajan_luonnin_tarkistukset",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.323,
+      "kuvaus": "POIKKEUS: varattu tunnus, liian lyhyt salasana ja virheellinen tunnus hylätään.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_roolin_vaihto_muuttaa_oikeudet",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_roolin_vaihto_muuttaa_oikeudet",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.218,
+      "kuvaus": "Kun siivooja ylennetään vuoropäälliköksi, hän näkee Poikkeukset-näkymän.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_kayttajan_poisto_kaytosta_estaa_kirjautumisen",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_kayttajan_poisto_kaytosta_estaa_kirjautumisen",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.232,
+      "kuvaus": "Käytöstä poistettu tunnus ei pääse kirjautumaan, ja tunnuksen voi palauttaa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_tyonjohtaja_ei_voi_muuttaa_omaa_rooliaan",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_tyonjohtaja_ei_voi_muuttaa_omaa_rooliaan",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.129,
+      "kuvaus": "Työnjohtajan omalla rivillä ei ole roolivalintaa eikä poistonappia (ei voi lukita itseään ulos).",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_uusi_kohde_nakyy_ja_kelpaa_vuoroon",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_uusi_kohde_nakyy_ja_kelpaa_vuoroon",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.324,
+      "kuvaus": "Työnjohtaja lisää kohteen alueineen, ja kohteeseen voi heti suunnitella vuoron.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_kohteen_lisays_vaatii_alueet",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_kohteen_lisays_vaatii_alueet",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.233,
+      "kuvaus": "POIKKEUS: kohdetta ei voi lisätä ilman alueita.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_06_kayttajat_ja_kohteet.py::test_tapahtumaloki_kirjaa_muutokset",
+      "tiedosto": "tests/test_06_kayttajat_ja_kohteet.py",
+      "nimi": "test_tapahtumaloki_kirjaa_muutokset",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.296,
+      "kuvaus": "Jokainen muutos kirjataan lokiin tekijän nimellä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_paivamaarat",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_paivamaarat",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.014,
+      "kuvaus": "Viikon alku, viikkonumero, päivien lisäys ja suomalainen muotoilu.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_ajat_ja_paallekkaisyys",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_ajat_ja_paallekkaisyys",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.006,
+      "kuvaus": "Kellonajat, kesto ja päällekkäisyys (kosketus ei ole päällekkäisyys).",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_oikeudet",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_oikeudet",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.009,
+      "kuvaus": "Oikeustaulukko: kuka saa tehdä mitä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_sijaisehdokkaiden_jarjestys",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_sijaisehdokkaiden_jarjestys",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.004,
+      "kuvaus": "Sijaisehdokkaat: vapaat ensin, varatut ja sairaat merkitään syineen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_kattavuusaukot",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_kattavuusaukot",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.006,
+      "kuvaus": "Kattavuustarkistus löytää demodatan tarkoituksellisen aukon ensi viikolta.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_vuoron_tarkistus_varoitukset",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_vuoron_tarkistus_varoitukset",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.003,
+      "kuvaus": "Vuoron tarkistus antaa varoituksen ei-käyntipäivästä, menneisyydestä ja tekijän puuttumisesta.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_07_logiikka.py::test_xss_suojaus_esc",
+      "tiedosto": "tests/test_07_logiikka.py",
+      "nimi": "test_xss_suojaus_esc",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.002,
+      "kuvaus": "esc() muuntaa HTML-erikoismerkit.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_muutokset_sailyvat_paivityksessa",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_muutokset_sailyvat_paivityksessa",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.392,
+      "kuvaus": "Lisätty vuoro säilyy, kun sivu ladataan uudelleen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_demodatan_palautus_tyonjohtajana",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_demodatan_palautus_tyonjohtajana",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.33,
+      "kuvaus": "'Demodata'-nappi palauttaa alkutilan vahvistuksen jälkeen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_demodatan_palautus_kirjautumissivulta",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_demodatan_palautus_kirjautumissivulta",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.242,
+      "kuvaus": "Arvioija voi palauttaa demodatan myös kirjautumissivulta.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_vioittunut_tallennus_ei_kaada_sovellusta",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_vioittunut_tallennus_ei_kaada_sovellusta",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.199,
+      "kuvaus": "Jos selaimen tallennus on rikki, sovellus luo demodatan uudelleen.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_xss_kommentissa_ei_suoriteta",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_xss_kommentissa_ei_suoriteta",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.203,
+      "kuvaus": "Kommenttiin kirjoitettu HTML/JS näkyy tekstinä eikä suoritu.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_xss_kayttajan_nimessa",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_xss_kayttajan_nimessa",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.258,
+      "kuvaus": "Käyttäjän nimeen syötetty skripti ei suoritu missään näkymässä.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_modaali_sulkeutuu_escilla_ja_taustasta",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_modaali_sulkeutuu_escilla_ja_taustasta",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.291,
+      "kuvaus": "Modaali sulkeutuu Esc-näppäimellä ja taustaa klikkaamalla.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_kirjautuminen_nappaimistolla",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_kirjautuminen_nappaimistolla",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.053,
+      "kuvaus": "Kirjautuminen onnistuu pelkällä näppäimistöllä (Tab + Enter).",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_08_tallennus_ja_turvallisuus.py::test_mobiilinakyma",
+      "tiedosto": "tests/test_08_tallennus_ja_turvallisuus.py",
+      "nimi": "test_mobiilinakyma",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.479,
+      "kuvaus": "Puhelinleveydellä (390 px) sivu ei vieritä vaakasuunnassa ja oma viikko näkyy.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-yleiskatsaus]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-yleiskatsaus]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.785,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-vuorot]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-vuorot]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.881,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-tehtavat]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-tehtavat]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.925,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-poikkeukset]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-poikkeukset]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.805,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-kohteet]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-kohteet]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.292,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-kayttajat]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-kayttajat]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.395,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[pomo-loki]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[pomo-loki]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.117,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[paallikko-yleiskatsaus]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[paallikko-yleiskatsaus]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.766,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[paallikko-vuorot]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[paallikko-vuorot]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.916,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[paallikko-tehtavat]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[paallikko-tehtavat]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.922,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[paallikko-poikkeukset]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[paallikko-poikkeukset]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.663,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[paallikko-kohteet]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[paallikko-kohteet]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.121,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[paallikko-loki]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[paallikko-loki]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.116,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[tyontekija-yleiskatsaus]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[tyontekija-yleiskatsaus]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.781,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[tyontekija-vuorot]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[tyontekija-vuorot]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 1.168,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[tyontekija-tehtavat]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[tyontekija-tehtavat]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.569,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[tyontekija-pyynnot]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[tyontekija-pyynnot]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.38,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    },
+    {
+      "testi": "tests/test_09_kaikki_napit.py::test_jokainen_nappi_toimii[tyontekija-kohteet]",
+      "tiedosto": "tests/test_09_kaikki_napit.py",
+      "nimi": "test_jokainen_nappi_toimii[tyontekija-kohteet]",
+      "tulos": "passed",
+      "vaihe": "call",
+      "kesto_s": 0.114,
+      "kuvaus": "Jokainen näkyvä nappi reagoi ilman virheitä, ja sovellus jatkaa toimintaansa.",
+      "viesti": ""
+    }
+  ]
+}
