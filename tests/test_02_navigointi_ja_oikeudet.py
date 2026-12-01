@@ -4,7 +4,7 @@ from playwright.sync_api import expect
 
 VALIKKO = {
     "pomo": ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "kohteet", "kayttajat", "loki"],
-    "paallikko": ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "kohteet", "loki"],
+    "manager": ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "kohteet", "loki"],
     "tyontekija": ["yleiskatsaus", "vuorot", "tehtavat", "pyynnot", "kohteet"],
 }
 KAIKKI = ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "pyynnot", "kohteet", "kayttajat", "loki"]
@@ -72,8 +72,8 @@ def test_tyontekija_voi_kuitata_vain_omia_tehtavia(sivu, apu):
 
 
 def test_paallikko_suunnittelee_mutta_ei_hallitse_kayttajia(sivu, apu):
-    """Vuoropäällikkö voi lisätä vuoroja ja tehtäviä, mutta ei ratkaista vaihtopyyntöjä eikä hallita käyttäjiä."""
-    apu.kirjaudu(sivu, "paallikko")
+    """Manager voi lisätä vuoroja ja tehtäviä, mutta ei ratkaista vaihtopyyntöjä eikä hallita käyttäjiä."""
+    apu.kirjaudu(sivu, "manager")
     apu.mene(sivu, "vuorot")
     expect(sivu.get_by_test_id("uusi-vuoro")).to_be_visible()
     apu.mene(sivu, "tehtavat")

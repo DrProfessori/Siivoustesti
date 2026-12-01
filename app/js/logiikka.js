@@ -12,7 +12,7 @@
   /* ---------- Roolit ja oikeudet ---------- */
   const ROOLIT = {
     tyonjohtaja: { nimi: "Työnjohtaja", lyhyt: "Työnjohto", vari: "#7c3aed" },
-    paallikko: { nimi: "Vuoropäällikkö", lyhyt: "Päällikkö", vari: "#0369a1" },
+    paallikko: { nimi: "Manager", lyhyt: "Manager", vari: "#0369a1" },
     tyontekija: { nimi: "Siivooja", lyhyt: "Työntekijä", vari: "#059669" },
   };
 

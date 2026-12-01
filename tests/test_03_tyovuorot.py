@@ -2,7 +2,7 @@
 from playwright.sync_api import expect
 
 
-def avaa_uusi_vuoro(sivu, apu, tunnus="paallikko"):
+def avaa_uusi_vuoro(sivu, apu, tunnus="manager"):
     apu.kirjaudu(sivu, tunnus)
     apu.mene(sivu, "vuorot")
     sivu.get_by_test_id("uusi-vuoro").click()
@@ -64,8 +64,8 @@ def test_vuoron_avaus_nayttaa_tehtavat(sivu, apu):
 
 
 def test_uuden_vuoron_lisays(sivu, apu):
-    """Päällikkö lisää vuoron vapaalle päivälle ja se näkyy viikkotaulukossa."""
-    apu.kirjaudu(sivu, "paallikko")
+    """Manager lisää vuoron vapaalle päivälle ja se näkyy viikkotaulukossa."""
+    apu.kirjaudu(sivu, "manager")
     apu.mene(sivu, "vuorot")
     rivi = sivu.locator("[data-testid=viikkorivi][data-tyontekija=k3]")
     rivi.get_by_test_id("lisaa-vuoro-soluun").first.click()  # Aino la

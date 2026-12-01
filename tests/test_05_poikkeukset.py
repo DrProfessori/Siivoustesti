@@ -154,7 +154,7 @@ def test_vaihtopyynnon_peruminen_ja_kaksoispyynto(sivu, apu):
 
 # ------------------------------------------------------------ este tehtävässä
 def test_ei_voitu_tehda_ilmoitus_ja_siirto(sivu, apu):
-    """Aino ilmoittaa, ettei tehtävää voitu tehdä → syy jää kommentiksi allekirjoituksella → päällikkö siirtää tehtävän huomiselle."""
+    """Aino ilmoittaa, ettei tehtävää voitu tehdä → syy jää kommentiksi allekirjoituksella → manager siirtää tehtävän huomiselle."""
     apu.kirjaudu(sivu, "tyontekija")
     apu.mene(sivu, "tehtavat")
     sivu.get_by_test_id("suodatin-aika").select_option("tanaan")
@@ -172,7 +172,7 @@ def test_ei_voitu_tehda_ilmoitus_ja_siirto(sivu, apu):
     expect(kortti.get_by_test_id("allekirjoitus").last).to_contain_text("Aino Virtanen")
     kirjaudu_ulos(sivu)
 
-    apu.kirjaudu(sivu, "paallikko")
+    apu.kirjaudu(sivu, "manager")
     apu.mene(sivu, "poikkeukset")
     lista = sivu.get_by_test_id("estetyt-lista")
     expect(lista.get_by_test_id("tehtava")).to_have_count(2)

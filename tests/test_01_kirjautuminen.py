@@ -4,7 +4,7 @@ from playwright.sync_api import expect
 
 DEMOTUNNUKSET = [
     ("pomo", "Sari Lindholm", "Työnjohtaja"),
-    ("paallikko", "Jari Koskinen", "Vuoropäällikkö"),
+    ("manager", "Jari Koskinen", "Manager"),
     ("tyontekija", "Aino Virtanen", "Siivooja"),
     ("tyontekija2", "Mikael Nieminen", "Siivooja"),
     ("tyontekija3", "Laura Mäkinen", "Siivooja"),
@@ -41,9 +41,9 @@ def test_tuntematon_tunnus_ja_tyhjat_kentat(sivu):
     expect(sivu.get_by_test_id("kirjaus-virhe")).to_contain_text("Väärä")
 
 
-def test_tunnus_ei_ole_kirjainkokoherkka_ja_aakkoset_kayvat(sivu, apu):
-    """'PÄÄLLIKKÖ' toimii samoin kuin 'paallikko' (ä/ö muunnetaan)."""
-    apu.kirjaudu(sivu, "PÄÄLLIKKÖ")
+def test_tunnus_ei_ole_kirjainkokoherkka(sivu, apu):
+    """'MANAGER' ja ' Manager ' toimivat samoin kuin 'manager' (isot kirjaimet ja välilyönnit ohitetaan)."""
+    apu.kirjaudu(sivu, " MANAGER ")
     expect(sivu.get_by_test_id("nykyinen-kayttaja")).to_contain_text("Jari Koskinen")
 
 

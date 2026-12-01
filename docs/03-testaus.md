@@ -13,7 +13,7 @@ NAYTA_SELAIN=1 python -m pytest -k sairaus   # näe selain testin aikana (Window
 Testit avaavat `app/index.html`:n suoraan tiedostona. Julkaistun demon voi testata asettamalla
 `BASE_URL=https://.../index.html`.
 
-## Mitä testataan (97 testiä)
+## Mitä testataan (102 testiä)
 
 | Tiedosto | Testejä | Sisältö |
 |---|---:|---|
@@ -25,6 +25,7 @@ Testit avaavat `app/index.html`:n suoraan tiedostona. Julkaistun demon voi testa
 | `test_06_kayttajat_ja_kohteet.py` | 8 | Uusi käyttäjä kirjautuu ja näkyy suunnittelussa, tunnusten tarkistukset, roolin vaihto, käytöstä poisto, uusi kohde, loki |
 | `test_07_logiikka.py` | 7 | Yksikkötestit: päivämäärät (vuodenvaihde, kesäaika, ISO-viikko), ajat, oikeudet, sijaisehdokkaat, kattavuus, varoitukset, `esc()` |
 | `test_08_tallennus_ja_turvallisuus.py` | 9 | Tallennuksen säilyminen, demodatan palautus, rikkinäinen tallennus, XSS (kommentti, nimi), Esc/taustaklikkaus, näppäimistökirjautuminen, mobiili 390 px |
+| `test_10_demotiedosto.py` | 5 | Yhden tiedoston demo on ajan tasalla, toimii yksinään kopioituna, kirjautumissivun tunnusohje, README:n demolinkki |
 | `test_09_kaikki_napit.py` | 18 | **Savutesti:** jokainen erilainen nappi jokaisessa näkymässä jokaisella roolilla painetaan puhtaasta tilasta |
 
 Kaikille testeille yhteistä (`conftest.py`):

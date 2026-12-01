@@ -56,7 +56,7 @@ def test_tehtavan_lisays_vuoroon_nakyy_tekijalle(sivu, apu):
 
 def test_tehtavan_lisays_vaatii_otsikon(sivu, apu):
     """POIKKEUS: tehtävää ei voi tallentaa ilman otsikkoa."""
-    apu.kirjaudu(sivu, "paallikko")
+    apu.kirjaudu(sivu, "manager")
     apu.mene(sivu, "tehtavat")
     sivu.get_by_test_id("uusi-tehtava").click()
     sivu.get_by_test_id("tallenna-tehtava").click()

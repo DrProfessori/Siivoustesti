@@ -89,6 +89,10 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
 .vv-hero h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.02em; font-weight: 850; }
 .vv-hero p { margin: 8px 0 0; color: #dbeafe; font-size: 17px; max-width: 720px; position: relative; }
 .vv-demo-lappu { display: inline-block; background: var(--vv-korostus); color: #451a03; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; letter-spacing: .04em; }
+.vv-demo-ohje { background: var(--vv-korostus-vaalea); border: 2px solid var(--vv-korostus); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
+.vv-demo-ohje h2 { font-size: 18px; margin-bottom: 10px; color: #78350f; }
+.vv-demo-ohje code { background: #fff; border: 1px solid #fcd34d; border-radius: 5px; padding: 1px 6px; font-weight: 700; }
+.vv-demo-ohje p { margin: 8px 0 0; font-size: 14px; color: #78350f; }
 .vv-kirjaus-ruudukko { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
 @media (max-width: 900px) { .vv-kirjaus-ruudukko { grid-template-columns: 1fr; } }
 .vv-tilit { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
