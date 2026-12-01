@@ -762,7 +762,7 @@
       f.tunnus.value = d.tunnus; f.salasana.value = VV.demodata.SALASANA;
       f.requestSubmit();
     },
-    kirjauduUlos() { S.kirjauduUlos(); ui.viikko = ui.vuoronakyma = ui.suodatin = null; suljeModaali(); history.replaceState(null, "", location.pathname + location.search); render(); },
+    kirjauduUlos() { S.kirjauduUlos(); ui.viikko = ui.vuoronakyma = ui.suodatin = null; suljeModaali(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; } render(); },
     palautaDemoKirjaus(d) {
       if (!d.vahvistettu) return vahvistus("Palauta demodata?", "Kaikki muutokset poistetaan ja esimerkkitiedot palautetaan alkutilaan.", "palautaDemoKirjaus", "", "Palauta");
       S.palautaDemo(null); suljeModaali(); render(); toast("Demodata palautettu alkutilaan.");
