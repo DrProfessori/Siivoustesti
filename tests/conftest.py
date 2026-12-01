@@ -156,7 +156,7 @@ def pytest_sessionfinish(session, exitstatus):
         "python": platform.python_version(),
         "kayttojarjestelma": platform.platform(),
         "commit": os.environ.get("GITHUB_SHA", "")[:7],
-        "haara": os.environ.get("GITHUB_REF_NAME", ""),
+        "haara": os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME", ""),
         "ajo": os.environ.get("GITHUB_RUN_NUMBER", "paikallinen"),
         "kuvaus": os.environ.get("AJON_KUVAUS", ""),
     }
