@@ -1,0 +1,298 @@
+/* =====================================================================
+   VUOROVAHTI – ULKOASU
+   Periaatteet: jokaisella asialla oma värinsä ja selkeä lokero.
+   - Rooleilla omat värit (violetti / sininen / vihreä)
+   - Kohteilla omat värit (vasen reunaviiva + värimerkki)
+   - Tiloilla omat värit (avoin, tehty, estetty, odottaa)
+   - Taulukoissa reunat, otsikkorivin tausta ja vuorottelevat rivit
+   TEEMAN VAIHTO: muuta vain alla olevia --vv-muuttujia.
+   ===================================================================== */
+:root {
+  --vv-tausta: #eef2f8;
+  --vv-pinta: #ffffff;
+  --vv-pinta2: #f6f8fc;
+  --vv-teksti: #0f1b2d;
+  --vv-himmea: #5a6577;
+  --vv-viiva: #d6deea;
+  --vv-viiva-vahva: #b9c5d8;
+  --vv-paa: #1d4ed8;          /* pääväri: siivoussininen */
+  --vv-paa2: #1e3a8a;
+  --vv-paa-vaalea: #e6edff;
+  --vv-korostus: #f59e0b;     /* keltainen korostus */
+  --vv-korostus-vaalea: #fff7e0;
+  --vv-ok: #059669;   --vv-ok-vaalea: #dcfce7;
+  --vv-virhe: #dc2626; --vv-virhe-vaalea: #fee2e2;
+  --vv-varoitus: #d97706; --vv-varoitus-vaalea: #fef3c7;
+  --vv-info: #0369a1; --vv-info-vaalea: #e0f2fe;
+  --vv-rooli-tyonjohtaja: #7c3aed;
+  --vv-rooli-paallikko: #0369a1;
+  --vv-rooli-tyontekija: #059669;
+  --vv-kulma: 14px;
+  --vv-leveys: 1440px;
+  --vv-fontti: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: radial-gradient(1200px 360px at 50% -140px, #dbe6ff 0%, transparent 70%) no-repeat, var(--vv-tausta);
+  color: var(--vv-teksti); font: 15px/1.55 var(--vv-fontti); min-height: 100vh; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+[hidden] { display: none !important; }
+.vv-piilo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* ---------- Napit ---------- */
+.vv-nappi { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--vv-viiva-vahva); background: var(--vv-pinta);
+  border-radius: 10px; padding: 7px 13px; font-weight: 650; font-size: 14px; cursor: pointer; white-space: nowrap; line-height: 1.3; }
+.vv-nappi:hover { border-color: var(--vv-paa); background: var(--vv-paa-vaalea); }
+.vv-nappi:disabled { opacity: .5; cursor: not-allowed; }
+.vv-nappi-paa { background: var(--vv-paa); border-color: var(--vv-paa); color: #fff; }
+.vv-nappi-paa:hover { background: var(--vv-paa2); border-color: var(--vv-paa2); }
+.vv-nappi-ok { background: var(--vv-ok); border-color: var(--vv-ok); color: #fff; }
+.vv-nappi-ok:hover { background: #047857; border-color: #047857; }
+.vv-nappi-vaara { background: var(--vv-pinta); border-color: #fca5a5; color: #b91c1c; }
+.vv-nappi-vaara:hover { background: var(--vv-virhe-vaalea); border-color: var(--vv-virhe); }
+.vv-nappi-varoitus { background: var(--vv-varoitus-vaalea); border-color: #fcd34d; color: #92400e; }
+.vv-nappi-varoitus:hover { background: #fde68a; border-color: var(--vv-varoitus); }
+.vv-nappi-pieni { padding: 4px 9px; font-size: 13px; border-radius: 8px; }
+.vv-napit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ---------- Merkit (badget) ---------- */
+.vv-merkki { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; border: 1px solid transparent; line-height: 1.5; }
+.vv-merkki-avoin { background: var(--vv-info-vaalea); color: #075985; border-color: #bae6fd; }
+.vv-merkki-tehty { background: var(--vv-ok-vaalea); color: #065f46; border-color: #86efac; }
+.vv-merkki-estetty { background: var(--vv-virhe-vaalea); color: #991b1b; border-color: #fca5a5; }
+.vv-merkki-kuitattu { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.vv-merkki-odottaa, .vv-merkki-uusi { background: var(--vv-varoitus-vaalea); color: #92400e; border-color: #fcd34d; }
+.vv-merkki-hyvaksytty { background: var(--vv-ok-vaalea); color: #065f46; border-color: #86efac; }
+.vv-merkki-hylatty { background: var(--vv-virhe-vaalea); color: #991b1b; border-color: #fca5a5; }
+.vv-merkki-peruttu { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+.vv-merkki-kiire { background: #fff1f2; color: #be123c; border-color: #fda4af; }
+.vv-merkki-sairas { background: repeating-linear-gradient(135deg, #fee2e2 0 6px, #fff 6px 12px); color: #991b1b; border-color: #fca5a5; }
+.vv-merkki-rooli { color: #fff; }
+.vv-rooli-tyonjohtaja { background: var(--vv-rooli-tyonjohtaja); }
+.vv-rooli-paallikko { background: var(--vv-rooli-paallikko); }
+.vv-rooli-tyontekija { background: var(--vv-rooli-tyontekija); }
+.vv-kohdemerkki { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+.vv-kohdemerkki i { width: 11px; height: 11px; border-radius: 3px; background: var(--k, #64748b); flex: 0 0 11px; }
+.vv-alue { display: inline-block; background: color-mix(in srgb, var(--k, #64748b) 10%, #fff); border: 1px solid color-mix(in srgb, var(--k, #64748b) 35%, #fff);
+  color: color-mix(in srgb, var(--k, #64748b) 80%, #000); border-radius: 6px; padding: 1px 7px; font-size: 12px; font-weight: 600; margin: 2px 4px 2px 0; }
+.vv-avatar.vv-rooli-tyonjohtaja { background: var(--vv-rooli-tyonjohtaja); }
+.vv-avatar.vv-rooli-paallikko { background: var(--vv-rooli-paallikko); }
+.vv-avatar.vv-rooli-tyontekija { background: var(--vv-rooli-tyontekija); }
+.vv-avatar { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; flex: 0 0 30px; background: var(--r, #64748b); }
+
+/* ---------- Kirjautuminen ---------- */
+.vv-kirjautuminen { max-width: 1120px; margin: 0 auto; padding: 32px 16px 48px; }
+.vv-hero { background: linear-gradient(135deg, #1e3a8a, #1d4ed8 55%, #38bdf8); color: #fff; border-radius: 22px; padding: 30px 28px; position: relative; overflow: hidden; margin-bottom: 22px; }
+.vv-hero::after { content: "🧽"; position: absolute; right: 10px; bottom: -40px; font-size: 200px; opacity: .14; line-height: 1; }
+.vv-hero h1 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.02em; font-weight: 850; }
+.vv-hero p { margin: 8px 0 0; color: #dbeafe; font-size: 17px; max-width: 720px; position: relative; }
+.vv-demo-lappu { display: inline-block; background: var(--vv-korostus); color: #451a03; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; letter-spacing: .04em; }
+.vv-kirjaus-ruudukko { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .vv-kirjaus-ruudukko { grid-template-columns: 1fr; } }
+.vv-tilit { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.vv-tili { text-align: left; border: 1px solid var(--vv-viiva); border-left: 5px solid var(--r); background: var(--vv-pinta); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: center; }
+.vv-tili:hover { box-shadow: 0 6px 18px #0f172a14; border-color: var(--r); }
+.vv-tili b { display: block; font-size: 14px; }
+.vv-tili small { color: var(--vv-himmea); font-size: 12px; display: block; }
+.vv-tili code { font-size: 12px; background: var(--vv-pinta2); border-radius: 4px; padding: 0 4px; }
+
+/* ---------- Yläpalkki ja valikko ---------- */
+.vv-palkki { position: sticky; top: 0; z-index: 50; background: var(--vv-pinta); border-bottom: 1px solid var(--vv-viiva); box-shadow: 0 1px 3px #0f172a0d; }
+.vv-palkki-sisa { max-width: var(--vv-leveys); margin: 0 auto; padding: 9px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vv-logo { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 18px; }
+.vv-logo-merkki { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--vv-paa), #38bdf8); color: #fff; display: grid; place-items: center; font-size: 18px; }
+.vv-logo small { display: block; font-size: 11px; font-weight: 600; color: var(--vv-himmea); }
+.vv-kayttaja { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.vv-kayttaja-nimi { font-weight: 700; font-size: 14px; line-height: 1.2; }
+.vv-valikko { max-width: var(--vv-leveys); margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; flex-wrap: wrap; }
+.vv-valikko a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px 10px; color: var(--vv-himmea); text-decoration: none; font-weight: 650; font-size: 14px; border-bottom: 3px solid transparent; }
+.vv-valikko a:hover { color: var(--vv-teksti); background: var(--vv-pinta2); }
+.vv-valikko a.vv-tama { color: var(--vv-paa2); border-bottom-color: var(--vv-paa); }
+.vv-laskuri { background: var(--vv-virhe); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 800; padding: 0 7px; min-width: 20px; text-align: center; line-height: 18px; }
+.vv-laskuri-keltainen { background: var(--vv-varoitus); }
+
+/* ---------- Sisältö ---------- */
+.vv-sisalto { max-width: var(--vv-leveys); margin: 0 auto; padding: 20px 16px 48px; }
+.vv-otsikkorivi { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.vv-otsikkorivi h1 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; font-weight: 850; }
+.vv-otsikkorivi p { margin: 4px 0 0; color: var(--vv-himmea); }
+.vv-osio { margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+.vv-osio small { font-size: 13px; color: var(--vv-himmea); font-weight: 600; }
+
+.vv-laatikko { background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-radius: var(--vv-kulma); padding: 14px 16px; }
+section.vv-laatikko + section.vv-laatikko, div.vv-laatikko + div.vv-laatikko { margin-top: 12px; }
+.vv-kirjaus-ruudukko > .vv-laatikko { margin-top: 0 !important; }
+.vv-info, .vv-vinkki, .vv-varoitusl, .vv-virhel { border-radius: 12px; padding: 11px 14px; margin: 10px 0; border: 1px solid; font-size: 14px; }
+.vv-info { background: var(--vv-info-vaalea); border-color: #bae6fd; color: #0c4a6e; }
+.vv-vinkki { background: var(--vv-paa-vaalea); border-color: #c7d7fe; color: #1e3a8a; }
+.vv-vinkki::before { content: "💡 Vinkki: "; font-weight: 800; }
+.vv-varoitusl { background: var(--vv-varoitus-vaalea); border-color: #fcd34d; color: #78350f; }
+.vv-virhel { background: var(--vv-virhe-vaalea); border-color: #fca5a5; color: #7f1d1d; }
+.vv-varoitusl ul, .vv-virhel ul { margin: 4px 0 0; padding-left: 20px; }
+
+/* Tilastoruudut */
+.vv-ruudut { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.vv-ruutu { --c: var(--vv-paa); background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-top: 4px solid var(--c); border-radius: 14px; padding: 12px 14px; text-align: left; }
+button.vv-ruutu { cursor: pointer; font: inherit; }
+button.vv-ruutu:hover { box-shadow: 0 6px 18px #0f172a14; }
+.vv-ruutu span { color: var(--vv-himmea); font-size: 13px; font-weight: 650; }
+.vv-ruutu b { display: block; font-size: 30px; font-weight: 850; color: var(--c); line-height: 1.1; margin: 4px 0 2px; }
+.vv-ruutu small { color: var(--vv-himmea); font-size: 12px; }
+
+/* ---------- Taulukot: aina reunat, otsikkorivi ja raidat ---------- */
+.vv-taulu-kaari { width: 100%; overflow-x: auto; border: 1px solid var(--vv-viiva-vahva); border-radius: 12px; background: var(--vv-pinta); }
+.vv-taulu { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.vv-taulu th, .vv-taulu td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--vv-viiva); border-right: 1px solid var(--vv-viiva); }
+.vv-taulu th:last-child, .vv-taulu td:last-child { border-right: 0; }
+.vv-taulu tbody tr:last-child td { border-bottom: 0; }
+.vv-taulu thead th { background: #e8eef9; color: #334155; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid var(--vv-viiva-vahva); position: sticky; top: 0; }
+.vv-taulu tbody tr:nth-child(even) td { background: var(--vv-pinta2); }
+.vv-taulu tbody tr:hover td { background: #eef4ff; }
+.vv-taulu td.vv-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vv-rivi-virhe td:first-child { box-shadow: inset 4px 0 0 var(--vv-virhe); }
+.vv-rivi-varoitus td:first-child { box-shadow: inset 4px 0 0 var(--vv-varoitus); }
+
+/* ---------- Viikkonäkymä (kaikki vuorot) ---------- */
+.vv-tyokalut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-radius: 12px; padding: 8px 10px; }
+.vv-tyokalut .vv-vali { flex: 1; }
+.vv-viikko-otsikko { font-weight: 800; font-size: 15px; padding: 0 6px; }
+.vv-valinta { display: inline-flex; border: 1px solid var(--vv-viiva-vahva); border-radius: 10px; overflow: hidden; }
+.vv-valinta button { border: 0; background: var(--vv-pinta); padding: 6px 12px; font-weight: 650; font-size: 13px; cursor: pointer; border-right: 1px solid var(--vv-viiva); }
+.vv-valinta button:last-child { border-right: 0; }
+.vv-valinta button[aria-pressed="true"] { background: var(--vv-paa); color: #fff; }
+.vv-viikko { min-width: 1040px; }
+.vv-viikko th.vv-paiva { text-align: center; min-width: 128px; }
+.vv-viikko th.vv-paiva small { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--vv-himmea); font-size: 12px; }
+.vv-viikko th.vv-tanaan, .vv-viikko td.vv-tanaan { background: #fffbeb !important; }
+.vv-viikko th.vv-tanaan { color: #92400e; box-shadow: inset 0 3px 0 var(--vv-korostus); }
+.vv-viikko td { padding: 6px; min-height: 60px; }
+.vv-viikko td.vv-henkilo { min-width: 190px; background: var(--vv-pinta) !important; position: sticky; left: 0; z-index: 1; }
+.vv-henkilo-sisa { display: flex; gap: 8px; align-items: center; }
+.vv-henkilo-sisa b { display: block; font-size: 14px; }
+.vv-henkilo-sisa small { color: var(--vv-himmea); font-size: 12px; }
+.vv-viikko tr.vv-oma td.vv-henkilo { box-shadow: inset 4px 0 0 var(--vv-rooli-tyontekija); }
+.vv-vuoro { --k: #64748b; display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid color-mix(in srgb, var(--k) 40%, #fff); border-left: 5px solid var(--k);
+  background: color-mix(in srgb, var(--k) 9%, #fff); border-radius: 8px; padding: 5px 7px; margin-bottom: 5px; font-size: 12px; line-height: 1.35; }
+.vv-vuoro:hover { background: color-mix(in srgb, var(--k) 18%, #fff); }
+.vv-vuoro b { display: block; font-size: 13px; color: color-mix(in srgb, var(--k) 70%, #000); }
+.vv-vuoro .vv-aika { font-variant-numeric: tabular-nums; font-weight: 700; color: #1f2937; }
+.vv-vuoro .vv-pieni { color: var(--vv-himmea); }
+.vv-vuoro-avoin { border-style: dashed; border-left-style: solid; background: repeating-linear-gradient(135deg, #fff 0 7px, #fef2f2 7px 14px); }
+.vv-vuoro-avoin b::after { content: " · SIJAINEN PUUTTUU"; color: var(--vv-virhe); font-size: 11px; }
+.vv-tyhja-solu { display: block; width: 100%; min-height: 34px; border: 1px dashed var(--vv-viiva); background: transparent; border-radius: 8px; color: var(--vv-himmea); cursor: pointer; font-size: 12px; }
+.vv-tyhja-solu:hover { border-color: var(--vv-paa); color: var(--vv-paa); background: var(--vv-paa-vaalea); }
+.vv-vapaa { color: #94a3b8; font-size: 12px; display: block; text-align: center; padding: 8px 0; }
+.vv-viikko tr.vv-avoimet td.vv-henkilo { box-shadow: inset 4px 0 0 var(--vv-virhe); background: #fff5f5 !important; }
+.vv-viikko tr.vv-aukot td { background: #fffdf5 !important; }
+.vv-aukko { display: block; border: 1px dashed #f59e0b; background: var(--vv-korostus-vaalea); color: #92400e; border-radius: 7px; padding: 3px 6px; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+.vv-selite { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0 0; font-size: 13px; color: var(--vv-himmea); }
+
+/* ---------- Oma viikko (päiväkortit) ---------- */
+.vv-paivat { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.vv-paivakortti { background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-radius: 14px; overflow: hidden; }
+.vv-paivakortti > header { padding: 9px 14px; background: #e8eef9; border-bottom: 1px solid var(--vv-viiva); font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+.vv-paivakortti.vv-tanaan { border-color: var(--vv-korostus); box-shadow: 0 0 0 2px #fde68a; }
+.vv-paivakortti.vv-tanaan > header { background: var(--vv-korostus-vaalea); color: #92400e; }
+.vv-paivakortti .vv-sisa { padding: 10px 12px; }
+.vv-omavuoro { --k: #64748b; border: 1px solid color-mix(in srgb, var(--k) 35%, #fff); border-left: 5px solid var(--k); border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; background: color-mix(in srgb, var(--k) 5%, #fff); }
+.vv-omavuoro h4 { font-size: 15px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.vv-omavuoro h4 span { font-variant-numeric: tabular-nums; }
+.vv-omavuoro p { margin: 2px 0 6px; font-size: 12px; color: var(--vv-himmea); }
+
+/* ---------- Tehtävät ---------- */
+.vv-suodattimet { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-radius: 12px; padding: 10px 12px; }
+.vv-suodattimet label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; color: var(--vv-himmea); }
+.vv-suodattimet select { padding: 6px 8px; border: 1px solid var(--vv-viiva-vahva); border-radius: 8px; background: #fff; min-width: 140px; font-size: 14px; color: var(--vv-teksti); }
+.vv-paivaryhma { margin: 18px 0 8px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+.vv-paivaryhma::after { content: ""; flex: 1; height: 1px; background: var(--vv-viiva-vahva); }
+.vv-paivaryhma.vv-tanaan { color: #92400e; }
+.vv-tehtava { --k: #64748b; background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-left: 5px solid var(--k); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.vv-tehtava.vv-tila-tehty { background: #f7fdf9; }
+.vv-tehtava.vv-tila-tehty .vv-teht-otsikko { text-decoration: line-through; color: var(--vv-himmea); }
+.vv-tehtava.vv-tila-estetty { border-color: #fca5a5; border-left-color: var(--vv-virhe); background: #fffafa; }
+.vv-teht-yla { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.vv-teht-otsikko { font-weight: 750; font-size: 15px; }
+.vv-teht-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--vv-himmea); margin-top: 4px; }
+.vv-teht-kuvaus { font-size: 14px; margin: 6px 0 0; }
+.vv-teht-ala { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--vv-viiva); }
+.vv-tehtava.vv-kompakti { padding: 7px 10px; margin-bottom: 6px; }
+.vv-tehtava.vv-kompakti .vv-teht-otsikko { font-size: 14px; }
+
+/* Kommentit */
+.vv-kommentit { margin-top: 8px; border: 1px solid var(--vv-viiva); border-radius: 10px; overflow: hidden; background: var(--vv-pinta2); }
+.vv-kommentit > summary { cursor: pointer; padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--vv-paa2); list-style: none; }
+.vv-kommentit > summary::before { content: "💬 "; }
+.vv-kommentit[open] > summary { border-bottom: 1px solid var(--vv-viiva); }
+.vv-kommentti { padding: 8px 10px; border-bottom: 1px solid var(--vv-viiva); font-size: 14px; background: #fff; }
+.vv-kommentti-este { background: #fff5f5; border-left: 4px solid var(--vv-virhe); }
+.vv-kommentti-jarjestelma { background: #f8fafc; border-left: 4px solid #94a3b8; font-style: italic; }
+.vv-allekirjoitus { display: block; font-size: 12px; color: var(--vv-himmea); margin-top: 3px; font-style: normal; }
+.vv-allekirjoitus b { color: var(--vv-teksti); }
+.vv-kommenttilomake { display: flex; gap: 6px; padding: 8px 10px; }
+.vv-kommenttilomake input { flex: 1; min-width: 0; padding: 6px 9px; border: 1px solid var(--vv-viiva-vahva); border-radius: 8px; }
+
+/* ---------- Kortit (kohteet) ---------- */
+.vv-kortit { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.vv-kortti { --k: var(--vv-paa); background: var(--vv-pinta); border: 1px solid var(--vv-viiva); border-top: 5px solid var(--k); border-radius: var(--vv-kulma); padding: 14px 16px; }
+.vv-kortti h3 { font-size: 17px; display: flex; gap: 10px; align-items: center; }
+.vv-kortti h3 span.vv-kuvake { width: 38px; height: 38px; border-radius: 11px; background: color-mix(in srgb, var(--k) 14%, #fff); display: grid; place-items: center; font-size: 20px; flex: 0 0 38px; }
+.vv-kortti dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 10px 0 0; font-size: 13px; }
+.vv-kortti dt { color: var(--vv-himmea); font-weight: 700; }
+.vv-kortti dd { margin: 0; }
+.vv-paivachip { display: inline-block; width: 26px; text-align: center; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 0; margin-right: 2px; background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0; }
+.vv-paivachip.vv-on { background: color-mix(in srgb, var(--k) 15%, #fff); color: color-mix(in srgb, var(--k) 80%, #000); border-color: color-mix(in srgb, var(--k) 40%, #fff); }
+
+/* ---------- Lomakkeet ---------- */
+.vv-lomake { display: grid; gap: 12px; }
+.vv-kentat { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.vv-kentta { display: flex; flex-direction: column; gap: 4px; }
+.vv-kentta > span { font-size: 13px; font-weight: 700; color: #334155; }
+.vv-kentta > small { font-size: 12px; color: var(--vv-himmea); }
+.vv-kentta input, .vv-kentta select, .vv-kentta textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--vv-viiva-vahva); border-radius: 9px; background: #fff; font-size: 15px; }
+.vv-kentta textarea { min-height: 76px; resize: vertical; }
+.vv-kentta input:focus, .vv-kentta select:focus, .vv-kentta textarea:focus { border-color: var(--vv-paa); outline: 2px solid #bfdbfe; }
+fieldset.vv-ryhma { border: 1px solid var(--vv-viiva); border-radius: 10px; padding: 8px 12px 10px; margin: 0; }
+fieldset.vv-ryhma legend { font-size: 13px; font-weight: 700; color: #334155; padding: 0 4px; }
+.vv-valinnat { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.vv-valinnat label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; cursor: pointer; }
+.vv-valinnat input { width: 17px; height: 17px; accent-color: var(--vv-paa); }
+
+/* ---------- Modaali ---------- */
+.vv-modaali-tausta { position: fixed; inset: 0; background: #0f172a8c; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 5vh 12px; overflow-y: auto; }
+.vv-modaali { background: var(--vv-pinta); border-radius: 16px; width: 100%; max-width: 680px; box-shadow: 0 24px 60px #0f172a55; overflow: hidden; }
+.vv-modaali.vv-levea { max-width: 860px; }
+.vv-modaali > header { --k: var(--vv-paa); padding: 14px 18px; border-bottom: 1px solid var(--vv-viiva); display: flex; align-items: center; gap: 10px; border-top: 6px solid var(--k); }
+.vv-modaali > header h2 { font-size: 19px; flex: 1; }
+.vv-modaali .vv-sulje { border: 0; background: transparent; font-size: 24px; cursor: pointer; color: var(--vv-himmea); line-height: 1; padding: 2px 8px; border-radius: 8px; }
+.vv-modaali .vv-sulje:hover { background: var(--vv-pinta2); color: var(--vv-teksti); }
+.vv-modaali-sisa { padding: 16px 18px; }
+.vv-modaali > footer { padding: 12px 18px; border-top: 1px solid var(--vv-viiva); background: var(--vv-pinta2); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.vv-modaali > footer .vv-vasen { margin-right: auto; }
+
+/* Ehdokaslista */
+.vv-ehdokas { display: flex; align-items: center; gap: 10px; border: 1px solid var(--vv-viiva); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; background: #fff; }
+.vv-ehdokas.vv-ei-vapaa { background: #f8fafc; opacity: .8; }
+.vv-ehdokas .vv-ehd-tiedot { flex: 1; font-size: 13px; }
+.vv-ehdokas .vv-ehd-tiedot b { font-size: 14px; display: block; }
+.vv-ok-teksti { color: #047857; font-weight: 700; }
+.vv-virhe-teksti { color: #b91c1c; font-weight: 700; }
+.vv-varoitus-teksti { color: #b45309; font-weight: 700; }
+
+/* ---------- Ilmoitukset (toast) ---------- */
+.vv-toastit { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: grid; gap: 8px; max-width: min(420px, calc(100vw - 32px)); }
+.vv-toast { background: #0f172a; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; box-shadow: 0 10px 30px #0f172a40; border-left: 5px solid var(--vv-ok); animation: vv-sisaan .18s ease-out; }
+.vv-toast.vv-virhe { border-left-color: var(--vv-virhe); }
+@keyframes vv-sisaan { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.vv-tyhja { text-align: center; color: var(--vv-himmea); padding: 26px 12px; border: 1px dashed var(--vv-viiva-vahva); border-radius: 12px; background: var(--vv-pinta); }
+.vv-alatunniste { text-align: center; color: var(--vv-himmea); font-size: 12px; padding: 18px; }
+.vv-kaksi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .vv-kaksi { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .vv-valikko a { padding: 8px 9px; font-size: 13px; }
+  .vv-kayttaja-nimi small { display: none; }
+  .vv-modaali-sisa { padding: 12px; }
+}
+@media print { .vv-palkki, .vv-tyokalut, .vv-napit, .vv-toastit { display: none !important; } }

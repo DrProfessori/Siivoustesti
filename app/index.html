@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vuorovahti – siivousyrityksen vuorosuunnittelu ja työnjohto (demo)</title>
+  <meta name="description" content="Selaimessa toimiva demo siivousyrityksen vuorosuunnitteluun, tehtävien jakoon ja poikkeustilanteiden hallintaan. Kaikki tiedot kuvitteellisia.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BD%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/vuorovahti.css">
+</head>
+<body>
+  <noscript><p style="padding:20px">Vuorovahti tarvitsee JavaScriptin toimiakseen.</p></noscript>
+
+  <!-- Yläpalkki: näkyy vain kirjautuneena -->
+  <header class="vv-palkki" id="palkki" hidden>
+    <div class="vv-palkki-sisa">
+      <div class="vv-logo"><span class="vv-logo-merkki" aria-hidden="true">🧽</span><span>Vuorovahti<small>Kiiltoapu Oy · demo</small></span></div>
+      <div class="vv-kayttaja" id="kayttajatiedot"></div>
+    </div>
+    <nav class="vv-valikko" id="valikko" aria-label="Päävalikko"></nav>
+  </header>
+
+  <main id="sisalto" class="vv-sisalto" tabindex="-1"></main>
+  <footer class="vv-alatunniste">Vuorovahti-demo · kaikki henkilöt, kohteet ja osoitteet ovat kuvitteellisia · tiedot tallentuvat vain tämän selaimen muistiin</footer>
+
+  <div id="modaali" class="vv-modaali-tausta" hidden></div>
+  <div id="toastit" class="vv-toastit" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Järjestys on tärkeä: logiikka → demodata → varasto → käyttöliittymä -->
+  <script src="js/logiikka.js"></script>
+  <script src="js/demodata.js"></script>
+  <script src="js/varasto.js"></script>
+  <script src="js/kayttoliittyma.js"></script>
+</body>
+</html>
