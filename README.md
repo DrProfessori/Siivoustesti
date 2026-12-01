@@ -1,0 +1,12 @@
+# Vuorovahti – testiraporttien arkisto
+
+Tämän haaran sisällön kirjoittaa GitHub Actions automaattisesti (`.github/workflows/testit.yml`).
+Jokainen testiajo tallentuu omaan kansioonsa, eikä vanhoja raportteja poisteta. Uusimmat ensin.
+
+HTML-raportin saa luettavaksi lataamalla tiedoston tai avaamalla sen GitHubissa → *Raw* → tallenna → avaa selaimessa.
+
+Ajoja yhteensä: **1**
+
+| | Ajo | Läpi | Hylätty | Kesto | Haara | Commit | Kuvaus | Raportit |
+|---|---|---|---|---|---|---|---|---|
+| ✅ | 2026-12-01_1534_ajo1_pull_request | 97 / 97 | 0 | 52.1 s | 1/merge | 16c7a77 | Vuorovahti v1: vuorosuunnittelu, tehtävät ja poikkeukset + testit ja C | [HTML](raportit/2026-12-01_1534_ajo1_pull_request/raportti.html) · [MD](raportit/2026-12-01_1534_ajo1_pull_request/yhteenveto.md) · [JSON](raportit/2026-12-01_1534_ajo1_pull_request/tulokset.json) |
