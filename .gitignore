@@ -1,0 +1,8 @@
+# Testiraportit tallentuvat paikallisesti tänne; GitHub Actions arkistoi ne test-raportit-haaraan
+reports/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
