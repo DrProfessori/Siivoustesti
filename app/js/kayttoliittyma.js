@@ -145,6 +145,12 @@
       '<section class="vv-hero"><span class="vv-demo-lappu">DEMO · KUVITTEELLISET TIEDOT</span>' +
       "<h1>Vuorovahti – siivoustyön vuorot ja tehtävät yhdessä paikassa</h1>" +
       "<p>Työnjohto suunnittelee vuorot ja jakaa tehtävät kohteittain. Siivooja näkee oman viikkonsa, kuittaa tehtävät ja ilmoittaa poikkeukset – sairauspoissaolon, vaihtotarpeen tai esteen – suoraan sovelluksesta.</p></section>" +
+      '<section class="vv-demo-ohje" data-testid="demo-ohje" aria-label="Demotunnukset"><h2>🔑 Demotunnukset – salasana kaikille: <code>testi</code></h2>' +
+      '<div class="vv-taulu-kaari"><table class="vv-taulu"><thead><tr><th>Käyttäjätunnus</th><th>Salasana</th><th>Rooli</th><th>Mitä näet</th></tr></thead><tbody>' +
+      '<tr><td><code>pomo</code></td><td><code>testi</code></td><td>' + rooliMerkki("tyonjohtaja") + '</td><td>Kaikki: vuorot, tehtävät, poikkeusten hyväksyntä, käyttäjät</td></tr>' +
+      '<tr><td><code>manager</code></td><td><code>testi</code></td><td>' + rooliMerkki("paallikko") + '</td><td>Vuorosuunnittelu, tehtävien jako, sijaisten valinta</td></tr>' +
+      '<tr><td><code>tyontekija</code></td><td><code>testi</code></td><td>' + rooliMerkki("tyontekija") + '</td><td>Oma viikko ja tehtävät, sairausilmoitus, vaihtopyyntö</td></tr>' +
+      '</tbody></table></div><p>Muut siivoojat: <code>tyontekija2</code> … <code>tyontekija5</code> (salasana sama). Voit myös klikata nimeä alempana, niin kirjaudut suoraan.</p></section>' +
       '<div class="vv-kirjaus-ruudukko">' +
       '<section class="vv-laatikko"><h2 style="font-size:19px;margin-bottom:10px">Kirjaudu sisään</h2>' +
       '<form class="vv-lomake" data-lomake="kirjaudu" novalidate>' +
@@ -154,7 +160,7 @@
       '<div class="vv-napit"><button class="vv-nappi vv-nappi-paa" type="submit" data-testid="kirjaudu">Kirjaudu</button>' +
       '<button class="vv-nappi" type="button" data-toiminto="palautaDemoKirjaus" data-testid="palauta-demo-kirjaus">↺ Palauta demodata</button></div>' +
       "</form>" +
-      '<div class="vv-info">Kaikkien demotunnusten salasana on <b>testi</b>. Tiedot tallentuvat vain tämän selaimen muistiin – voit kokeilla vapaasti ja palauttaa alkutilan napista.</div>' +
+      '<div class="vv-info" style="font-size:13px">Tiedot tallentuvat vain tämän selaimen muistiin – voit kokeilla vapaasti ja palauttaa alkutilan napista.</div>' +
       "</section>" +
       '<section class="vv-laatikko"><h2 style="font-size:19px;margin-bottom:10px">Pikakirjautuminen demotunnuksilla</h2><div class="vv-tilit">' + tilit + "</div>" +
       '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Roolit ja oikeudet</summary>' + oikeustaulu() + "</details></section>" +
@@ -412,7 +418,7 @@
       (p.tila === "uusi" && L.voi(k, "sairaus.kuittaa") ? '<button class="vv-nappi vv-nappi-pieni vv-nappi-ok" data-toiminto="kuittaaSairaus" data-id="' + p.id + '" data-testid="kuittaa-sairaus">✓ Kuittaa vastaanotetuksi</button>' : "") + "</td></tr>").join("");
 
     return '<div class="vv-otsikkorivi"><div><h1>Poikkeukset</h1><p>Kaikki päivän työnjohtoa vaativat asiat yhdessä paikassa: avoimet vuorot, pyynnöt ja tehtävät, joita ei voitu tehdä.</p></div></div>' +
-      (k.rooli === "paallikko" ? '<div class="vv-info">Vuoropäällikkönä voit valita sijaiset ja siirtää estettyjä tehtäviä. Vaihtopyynnöt hyväksyy tai hylkää työnjohtaja.</div>' : "") +
+      (k.rooli === "paallikko" ? '<div class="vv-info">Managerina voit valita sijaiset ja siirtää estettyjä tehtäviä. Vaihtopyynnöt hyväksyy tai hylkää työnjohtaja.</div>' : "") +
       '<h2 class="vv-osio">🚨 Avoimet vuorot <small>sijainen puuttuu (' + avoimet.length + ")</small></h2>" +
       (avoimet.length ? '<div class="vv-taulu-kaari"><table class="vv-taulu" data-testid="avoimet-taulu"><thead><tr><th>Päivä</th><th>Aika</th><th>Kohde</th><th>Vapautti</th><th>Tehtäviä</th><th></th></tr></thead><tbody>' + avoinRivit + "</tbody></table></div>" : '<div class="vv-tyhja" data-testid="ei-avoimia">✓ Kaikilla tulevilla vuoroilla on tekijä.</div>') +
       '<h2 class="vv-osio">🔁 Vaihtopyynnöt <small>odottaa (' + vaihdot.length + ")</small></h2>" +

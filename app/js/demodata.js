@@ -20,7 +20,7 @@
     /* ---------- Käyttäjät ---------- */
     const kayttajat = [
       { id: "k1", tunnus: "pomo", salasana: SALASANA, nimi: "Sari Lindholm", rooli: "tyonjohtaja", maksimiTunnit: 40, aktiivinen: true, puhelin: "040 000 0001 (demo)" },
-      { id: "k2", tunnus: "paallikko", salasana: SALASANA, nimi: "Jari Koskinen", rooli: "paallikko", maksimiTunnit: 40, aktiivinen: true, puhelin: "040 000 0002 (demo)" },
+      { id: "k2", tunnus: "manager", salasana: SALASANA, nimi: "Jari Koskinen", rooli: "paallikko", maksimiTunnit: 40, aktiivinen: true, puhelin: "040 000 0002 (demo)" },
       { id: "k3", tunnus: "tyontekija", salasana: SALASANA, nimi: "Aino Virtanen", rooli: "tyontekija", maksimiTunnit: 37.5, aktiivinen: true, puhelin: "040 000 0003 (demo)" },
       { id: "k4", tunnus: "tyontekija2", salasana: SALASANA, nimi: "Mikael Nieminen", rooli: "tyontekija", maksimiTunnit: 37.5, aktiivinen: true, puhelin: "040 000 0004 (demo)" },
       { id: "k5", tunnus: "tyontekija3", salasana: SALASANA, nimi: "Laura Mäkinen", rooli: "tyontekija", maksimiTunnit: 37.5, aktiivinen: true, puhelin: "040 000 0005 (demo)" },

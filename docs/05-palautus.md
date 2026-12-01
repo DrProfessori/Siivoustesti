@@ -20,7 +20,7 @@ Valitse yksi:
 ---
 
 **Demolinkki:** https://drprofessori.github.io/Siivoustesti/
-**Tunnukset (vain demoon):** `pomo` / `testi` (työnjohtaja) · `paallikko` / `testi` (vuoropäällikkö) · `tyontekija` / `testi` (siivooja)
+**Tunnukset (vain demoon):** `pomo` / `testi` (työnjohtaja) · `manager` / `testi` (manager) · `tyontekija` / `testi` (siivooja)
 Kirjautumissivulla on myös pikakirjautumisnapit kaikille seitsemälle demohenkilölle ja nappi demodatan palauttamiseen.
 
 **Lähdekoodi:** https://github.com/DrProfessori/Siivoustesti (käynnistysohje README:ssä: avaa `app/index.html`, asennuksia ei tarvita)
@@ -43,7 +43,7 @@ Data on kuvitteellista ja vain selaimen muistissa, joten yhteyksiä oikeisiin j�
 käyttöliittymä ovat erillään. Oikeudet tarkistetaan muutostoiminnoissa, ei vain piilottamalla nappeja.
 Tehtävät on sidottu vuoroon, joten tekijän vaihtuessa ne seuraavat automaattisesti.
 
-**Testaus.** 97 automaattista selaintestiä (pytest + Playwright): kaikki työnkulut ja poikkeukset päästä päähän,
+**Testaus.** 102 automaattista selaintestiä (pytest + Playwright): kaikki työnkulut ja poikkeukset päästä päähän,
 oikeudet, syötteiden tarkistukset, XSS-suoja, mobiilinäkymä sekä savutesti, joka painaa jokaista nappia jokaisella
 roolilla. GitHub Actions ajaa testit jokaisessa muutoksessa ja arkistoi jokaisen ajon raportin pysyvästi.
 

@@ -31,7 +31,7 @@ Omistaja: "Lisää X"  →  Claude: haara claude/x → koodi + testi → pytest 
 
 Tekoälyn kirjoittamaan koodiin ei luoteta sellaisenaan. Siksi:
 
-- **Testit ensin todisteeksi:** 97 selaintestiä, joista osa testaa nimenomaan reunatapauksia ja väärinkäyttöä
+- **Testit ensin todisteeksi:** 102 selaintestiä, joista osa testaa nimenomaan reunatapauksia ja väärinkäyttöä
   (oikeuksien ohitus konsolista, XSS, rikkinäinen tallennus).
 - **Savutesti jokaiselle napille:** varmistaa, ettei mikään nappi aiheuta JavaScript-virhettä millään roolilla.
 - **JS-virhe kaataa testin** aina, joten hiljaiset virheet eivät jää huomaamatta.

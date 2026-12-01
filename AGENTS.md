@@ -55,6 +55,10 @@ taulukoissa on reunaviivat, ja jokainen asia on omassa laatikossaan. Ei yksivär
 - JS-virhe sivulla kaataa testin automaattisesti.
 - Raportit: paikallisesti `reports/`, GitHubissa haara `test-raportit` (kaikki ajot säilyvät).
 
+## 4b. Demotiedosto
+
+Kun muutat `app/`-kansiota, aja `python tyokalut/rakenna_demo.py`, joka päivittää `demo/index.html`:n (koko demo yhtenä tiedostona). Testi huomauttaa, jos se unohtuu.
+
 ## 5. Istunnon lopuksi
 
 Päivitä `docs/TEHTAVAT.md`: mitä tehtiin, mihin jäätiin ja mitä on seuraavaksi. Seuraava istunto (ihminen tai tekoäly) jatkaa siitä.

@@ -9,7 +9,7 @@ from playwright.sync_api import expect
 
 ROOLIT = {
     "pomo": ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "kohteet", "kayttajat", "loki"],
-    "paallikko": ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "kohteet", "loki"],
+    "manager": ["yleiskatsaus", "vuorot", "tehtavat", "poikkeukset", "kohteet", "loki"],
     "tyontekija": ["yleiskatsaus", "vuorot", "tehtavat", "pyynnot", "kohteet"],
 }
 TAPAUKSET = [(r, n) for r, ns in ROOLIT.items() for n in ns]

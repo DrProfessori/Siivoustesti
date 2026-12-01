@@ -2,6 +2,10 @@
 
 [![Testit](https://github.com/DrProfessori/Siivoustesti/actions/workflows/testit.yml/badge.svg)](https://github.com/DrProfessori/Siivoustesti/actions/workflows/testit.yml)
 
+## ▶ [Avaa demo selaimessa](https://drprofessori.github.io/Siivoustesti/) · [demo-kansio ja ohjeet](demo/)
+
+**Tunnukset – salasana kaikille `testi`:** `pomo` (työnjohtaja) · `manager` (manager) · `tyontekija` (siivooja)
+
 Selaimessa toimiva minidemo kuvitteelliselle siivousyritykselle (*Kiiltoapu Oy*).
 Työnjohto suunnittelee viikon vuorot ja jakaa tehtävät kohteittain. Siivooja näkee oman viikkonsa,
 kuittaa tehtävät ja ilmoittaa **poikkeukset** suoraan sovelluksesta:
@@ -18,15 +22,16 @@ kuittaa tehtävät ja ilmoittaa **poikkeukset** suoraan sovelluksesta:
 
 | Tapa | Ohje |
 |---|---|
-| **Demolinkki** | `https://drprofessori.github.io/Siivoustesti/` *(toimii, kun GitHub Pages on otettu käyttöön, ks. [docs/05-palautus.md](docs/05-palautus.md))* |
-| **Omalla koneella** | Lataa repo (Code → Download ZIP), pura ja avaa `app/index.html` selaimessa. Asennuksia ei tarvita. |
+| **Demolinkki** | https://drprofessori.github.io/Siivoustesti/ (varalinkki: [raw.githack.com/…/demo/index.html](https://raw.githack.com/DrProfessori/Siivoustesti/main/demo/index.html)) |
+| **Yksi tiedosto** | [`demo/index.html`](demo/index.html): lataa (Download raw file) ja tuplaklikkaa. Koko demo samassa tiedostossa. |
+| **Koko projekti** | Code → Download ZIP → **Pura kaikki** (ei avata zipin sisältä) → avaa `app/index.html`. Asennuksia ei tarvita. |
 
 ### Demotunnukset (salasana kaikilla: `testi`)
 
 | Tunnus | Henkilö | Rooli | Mitä kannattaa kokeilla |
 |---|---|---|---|
 | `pomo` | Sari Lindholm | 🟣 Työnjohtaja | Poikkeukset → käsittele vaihtopyyntö, valitse sijainen, käyttäjien luonti |
-| `paallikko` | Jari Koskinen | 🔵 Vuoropäällikkö | Työvuorot → lisää vuoro tyhjään soluun, kattamattoman käynnin paikkaus |
+| `manager` | Jari Koskinen | 🔵 Manager | Työvuorot → lisää vuoro tyhjään soluun, kattamattoman käynnin paikkaus |
 | `tyontekija` | Aino Virtanen | 🟢 Siivooja | Oma viikko, tehtävän kuittaus, ”Ei voitu tehdä”, sairauspoissaolo |
 | `tyontekija2`–`5` | Mikael, Laura, Ville, Elina | 🟢 Siivooja | Muiden siivoojien näkymät |
 
@@ -41,7 +46,7 @@ Kirjautumissivulla on myös pikakirjautumisnapit ja **”Palauta demodata”**, 
 
 ## 🧭 Mitä demossa on
 
-| Näkymä | Työnjohtaja | Vuoropäällikkö | Siivooja |
+| Näkymä | Työnjohtaja | Manager | Siivooja |
 |---|:-:|:-:|:-:|
 | Yleiskatsaus (päivän tilanne, tunnusluvut) | ✓ | ✓ | ✓ oma |
 | Työvuorot: oma viikko / kaikkien viikkotaulukko | ✓ muokkaus | ✓ muokkaus | ✓ katselu |
@@ -58,7 +63,7 @@ Tarkempi määrittely: [docs/01-maarittely.md](docs/01-maarittely.md).
 
 ## 🧪 Testit
 
-97 automaattista selaintestiä (pytest + Playwright): kirjautuminen jokaisella tunnuksella, navigointi, oikeudet,
+102 automaattista selaintestiä (pytest + Playwright): kirjautuminen jokaisella tunnuksella, navigointi, oikeudet,
 vuorosuunnittelun tarkistukset, kaikki kolme poikkeustyönkulkua päästä päähän, XSS-suojaus, mobiilinäkymä
 sekä **savutesti, joka painaa jokaista nappia jokaisessa näkymässä jokaisella roolilla**.
 
@@ -85,7 +90,8 @@ app/                      Sovellus (avaa index.html) – ei build-vaihetta, ei r
   js/varasto.js           Tila + kaikki muutostoiminnot (oikeus → tarkistus → muutos → loki → tallennus)
   js/kayttoliittyma.js    Näkymät, modaalit ja tapahtumat
 tests/                    Pytest + Playwright -testit ja raporttien muodostus (conftest.py)
-tyokalut/                 Apuskriptit (raporttiarkiston hakemisto)
+demo/                     Yhden tiedoston demo (rakennetaan: python tyokalut/rakenna_demo.py) + linkit ja ohjeet
+tyokalut/                 Apuskriptit (demon rakennus, raporttiarkiston hakemisto)
 docs/                     Määrittely, arkkitehtuuri, testaus, AI-työskentely, palautusteksti, tehtävälista
 .github/workflows/        testit.yml (testit + arkisto), julkaisu.yml (GitHub Pages)
 AGENTS.md                 Säännöt tekoälyavustajille (Claude, Codex, Copilot)

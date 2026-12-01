@@ -23,7 +23,7 @@ Vuorovahti kokoaa vuorot, tehtävät ja poikkeukset yhteen näkymään roolin mu
 | Rooli | Kuka | Tarve |
 |---|---|---|
 | 🟣 **Työnjohtaja** | Vastaa koko toiminnasta | Näkee kaiken ja tekee lopulliset päätökset (vaihtopyynnöt, sairauspoissaolojen kuittaus, käyttäjät, kohteet) |
-| 🔵 **Vuoropäällikkö** | Avustaa työnjohtajaa | Suunnittelee vuorot, jakaa tehtävät, valitsee sijaiset ja siirtää estettyjä tehtäviä |
+| 🔵 **Manager** (vuoropäällikkö) | Avustaa työnjohtajaa | Suunnittelee vuorot, jakaa tehtävät, valitsee sijaiset ja siirtää estettyjä tehtäviä |
 | 🟢 **Siivooja** | 5 kenttätyöntekijää | Näkee oman viikon ja tehtävät, kuittaa tehdyt, ilmoittaa poikkeukset; voi katsoa myös muiden vuorot |
 
 Oikeudet on määritelty yhdessä paikassa (`app/js/logiikka.js` → `OIKEUDET`) ja tarkistetaan jokaisessa
@@ -35,7 +35,7 @@ muutostoiminnossa (`varasto.js`), ei vain käyttöliittymässä.
 - **Kohteet (5):** Koivurinteen koulu, Satamakadun toimistotalo, Päiväkoti Pikkumetsä, Terveysasema Lehtola,
   Kauppakeskus Kide. Jokaisella kohteella on alueet (esim. koulussa *Luokat ja käytävät*, *WC- ja pesutilat*,
   *Ruokala*, *Liikuntasali*), käyntipäivät, tavallinen siivousaika ja oma värinsä.
-- **Henkilöt (7):** 1 työnjohtaja, 1 vuoropäällikkö, 5 siivoojaa. Eri siivoojilla on eri kohteita ja
+- **Henkilöt (7):** 1 työnjohtaja, 1 manager, 5 siivoojaa. Eri siivoojilla on eri kohteita ja
   eri alueita samassa kohteessa (esim. koulussa Aino tekee luokat, Mikael WC:t, ruokalan ja salin).
 - **Vuorot:** edellinen, kuluva ja seuraava viikko luodaan suhteessa tähän päivään, joten demossa näkyy aina ajantasainen viikko.
 - **Valmiit poikkeukset:** yksi odottava vaihtopyyntö, yksi tehtävä, jota ei voitu tehdä, ja yksi kattamaton käynti ensi viikolla.
@@ -43,7 +43,7 @@ muutostoiminnossa (`varasto.js`), ei vain käyttöliittymässä.
 ## Työnkulut
 
 ### Perustyönkulku: vuorosuunnittelu → tehtävät → kuittaus
-1. Päällikkö lisää vuoron (henkilö, kohde, päivä, aika, alueet). Tyhjän solun klikkaus esitäyttää henkilön ja päivän.
+1. Manager lisää vuoron (henkilö, kohde, päivä, aika, alueet). Tyhjän solun klikkaus esitäyttää henkilön ja päivän.
 2. Vuoroon liitetään tehtävät. Perustehtävät tulevat alueittain, ja lisätehtäviä voi lisätä (myös kiireellisenä).
 3. Siivooja näkee oman viikkonsa päiväkortteina: kohde, osoite, alueet ja tehtävälista.
 4. Siivooja kuittaa tehtävät tehdyiksi, ja työnjohto näkee edistymisen (esim. *2 / 3*) viikkotaulukossa ja yleiskatsauksessa.

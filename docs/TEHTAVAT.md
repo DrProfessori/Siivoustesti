@@ -12,6 +12,12 @@
 - GitHub Actions: testit jokaisessa PR:ssä, raporttiarkisto `test-raportit`-haaraan, Pages-julkaisu
 - Dokumentaatio: README, AGENTS.md, docs/01–05
 
+## 1.12.2026 ilta: demolinkki (PR #2)
+- `demo/`-kansio: koko demo yhtenä tiedostona (`demo/index.html`) + README linkkeineen ja tunnuksineen
+- Kirjautumissivulle iso tunnusohje (pomo / manager / tyontekija, salasana testi)
+- Tunnus `paallikko` → `manager`, roolin nimi Vuoropäällikkö → Manager (sisäinen avain `paallikko` ennallaan)
+- Linkki toimii vasta, kun repo on julkinen + Pages päällä (ks. alla)
+
 ## Omistajan tehtävät (ennen palautusta)
 - [ ] Katso PR läpi ja yhdistä (Merge)
 - [ ] Suojaa main-haara (ohje: docs/03-testaus.md → ”Suojaa main-haara”)
