@@ -5,10 +5,11 @@ Jokainen testiajo tallentuu omaan kansioonsa, eikä vanhoja raportteja poisteta.
 
 HTML-raportin saa luettavaksi lataamalla tiedoston tai avaamalla sen GitHubissa → *Raw* → tallenna → avaa selaimessa.
 
-Ajoja yhteensä: **3**
+Ajoja yhteensä: **4**
 
 | | Ajo | Läpi | Hylätty | Kesto | Haara | Commit | Kuvaus | Raportit |
 |---|---|---|---|---|---|---|---|---|
+| ✅ | 2026-12-01_1748_ajo6_pull_request | 102 / 102 | 0 | 37.8 s | claude/demo-linkki | 45c351e | Demolinkki: demo-kansio, tunnusohje ja manager-tunnus | [HTML](raportit/2026-12-01_1748_ajo6_pull_request/raportti.html) · [MD](raportit/2026-12-01_1748_ajo6_pull_request/yhteenveto.md) · [JSON](raportit/2026-12-01_1748_ajo6_pull_request/tulokset.json) |
 | ✅ | 2026-12-01_1539_ajo4_workflow_dispatch | 97 / 97 | 0 | 44.0 s | main | 47eddda | Käsin käynnistetty ajo | [HTML](raportit/2026-12-01_1539_ajo4_workflow_dispatch/raportti.html) · [MD](raportit/2026-12-01_1539_ajo4_workflow_dispatch/yhteenveto.md) · [JSON](raportit/2026-12-01_1539_ajo4_workflow_dispatch/tulokset.json) |
 | ✅ | 2026-12-01_1537_ajo2_pull_request | 97 / 97 | 0 | 53.1 s | claude/vuorovahti-v1 | 4dee400 | Vuorovahti v1: vuorosuunnittelu, tehtävät ja poikkeukset + testit ja C | [HTML](raportit/2026-12-01_1537_ajo2_pull_request/raportti.html) · [MD](raportit/2026-12-01_1537_ajo2_pull_request/yhteenveto.md) · [JSON](raportit/2026-12-01_1537_ajo2_pull_request/tulokset.json) |
 | ✅ | 2026-12-01_1534_ajo1_pull_request | 97 / 97 | 0 | 52.1 s | 1/merge | 16c7a77 | Vuorovahti v1: vuorosuunnittelu, tehtävät ja poikkeukset + testit ja C | [HTML](raportit/2026-12-01_1534_ajo1_pull_request/raportti.html) · [MD](raportit/2026-12-01_1534_ajo1_pull_request/yhteenveto.md) · [JSON](raportit/2026-12-01_1534_ajo1_pull_request/tulokset.json) |
